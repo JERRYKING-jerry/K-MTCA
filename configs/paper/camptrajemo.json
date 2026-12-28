@@ -1,0 +1,41 @@
+{
+  "dataset": {
+    "name": "CampTrajEmo",
+    "participants": 15,
+    "raw_data_public": false,
+    "empirical_results_public": false,
+    "release_note": "真实数据和结果待论文发表后公开。"
+  },
+  "preprocessing": {
+    "stay_detection": "Traj-DBSCAN",
+    "distance_threshold_m": 50,
+    "minimum_duration_s": 180,
+    "strictly_pre_prompt_inputs": true,
+    "windows_hours": [8, 24, 168]
+  },
+  "model": {
+    "hidden_dim": 64,
+    "attention_heads": 4,
+    "channels": ["spatiotemporal", "social_semantic", "interaction"],
+    "graph_node_types": ["user", "poi", "time_segment", "social_group"],
+    "graph_relation_types": ["user_visits_poi", "poi_cooccurs_poi", "user_belongs_group", "poi_occurs_time"]
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "max_epochs": 60,
+    "early_stopping_metric": "validation_macro_f1",
+    "patience": 8,
+    "focal_alpha": 0.25,
+    "focal_gamma": 2,
+    "kg_loss_weight": 0.1,
+    "kg_loss_weight_note": "The selected private study value may be supplied with --kg_loss_weight."
+  },
+  "evaluation": {
+    "known_user": "five repeated participant-stratified 8:1:1 instance-level splits",
+    "participant_disjoint": "five-fold participant-group cross-validation",
+    "loocv": "leave-one-participant-out",
+    "metrics": ["accuracy", "macro_precision", "macro_recall", "macro_f1"]
+  }
+}
